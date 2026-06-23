@@ -27,37 +27,11 @@ public class UserController {
         return ResponseEntity.ok(userService.findAll());
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<User> getUserById(@PathVariable Long id) {
-        return userService.findById(id)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
-    }
-
     @PostMapping
     public ResponseEntity<User> createUser(@RequestBody UserDto userDto) {
         User user = new User(null, userDto.getName(), userDto.getEmail(), userDto.getRole());
         User saved = userService.save(user);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody UserDto userDto) {
-        if (!userService.existsById(id)) {
-            return ResponseEntity.notFound().build();
-        }
-        User user = new User(id, userDto.getName(), userDto.getEmail(), userDto.getRole());
-        User updated = userService.save(user);
-        return ResponseEntity.ok(updated);
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
-        if (!userService.existsById(id)) {
-            return ResponseEntity.notFound().build();
-        }
-        userService.deleteById(id);
-        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/count")

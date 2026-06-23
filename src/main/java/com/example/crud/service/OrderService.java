@@ -26,11 +26,7 @@ public class OrderService {
         return new ArrayList<>(orders);
     }
 
-    public Optional<Order> findById(Long id) {
-        return orders.stream().filter(o -> o.getId().equals(id)).findFirst();
-    }
-
-    public Order save(Order order) {
+   public Order save(Order order) {
         if (order.getId() == null) {
             order.setId(idGenerator.getAndIncrement());
         }
@@ -39,25 +35,11 @@ public class OrderService {
         return order;
     }
 
-    public boolean deleteById(Long id) {
-        return orders.removeIf(o -> o.getId().equals(id));
-    }
-
-    public boolean existsById(Long id) {
-        return orders.stream().anyMatch(o -> o.getId().equals(id));
-    }
-
-    public long count() {
+   public long count() {
         return orders.size();
     }
 
-    public List<Order> findByUserId(Long userId) {
-        return orders.stream()
-                .filter(o -> o.getUserId().equals(userId))
-                .toList();
-    }
-
-    public List<Order> findByStatus(String status) {
+   public List<Order> findByStatus(String status) {
         return orders.stream()
                 .filter(o -> o.getStatus() != null && o.getStatus().equals(status))
                 .toList();

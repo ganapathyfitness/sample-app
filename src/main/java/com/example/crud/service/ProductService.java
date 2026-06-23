@@ -26,10 +26,6 @@ public class ProductService {
         return new ArrayList<>(products);
     }
 
-    public Optional<Product> findById(Long id) {
-        return products.stream().filter(p -> p.getId().equals(id)).findFirst();
-    }
-
     public Product save(Product product) {
         if (product.getId() == null) {
             product.setId(idGenerator.getAndIncrement());
@@ -37,14 +33,6 @@ public class ProductService {
         products.removeIf(p -> p.getId().equals(product.getId()));
         products.add(product);
         return product;
-    }
-
-    public boolean deleteById(Long id) {
-        return products.removeIf(p -> p.getId().equals(id));
-    }
-
-    public boolean existsById(Long id) {
-        return products.stream().anyMatch(p -> p.getId().equals(id));
     }
 
     public long count() {

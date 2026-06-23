@@ -27,39 +27,12 @@ public class ProductController {
         return ResponseEntity.ok(productService.findAll());
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Product> getProductById(@PathVariable Long id) {
-        return productService.findById(id)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
-    }
-
     @PostMapping
     public ResponseEntity<Product> createProduct(@RequestBody ProductDto productDto) {
         Product product = new Product(null, productDto.getName(), productDto.getDescription(), 
                                      productDto.getPrice(), productDto.getQuantity(), productDto.getCategory());
         Product saved = productService.save(product);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody ProductDto productDto) {
-        if (!productService.existsById(id)) {
-            return ResponseEntity.notFound().build();
-        }
-        Product product = new Product(id, productDto.getName(), productDto.getDescription(), 
-                                     productDto.getPrice(), productDto.getQuantity(), productDto.getCategory());
-        Product updated = productService.save(product);
-        return ResponseEntity.ok(updated);
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
-        if (!productService.existsById(id)) {
-            return ResponseEntity.notFound().build();
-        }
-        productService.deleteById(id);
-        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/category/{category}")
