@@ -27,12 +27,44 @@ public class OrderController {
         return ResponseEntity.ok(orderService.findAll());
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<Order> getOrderById(@PathVariable Long id) {
+        return orderService.findById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
     @PostMapping
     public ResponseEntity<Order> createOrder(@RequestBody OrderDto orderDto) {
         Order order = new Order(null, orderDto.getUserId(), orderDto.getStatus(), 
                                orderDto.getTotalAmount(), orderDto.getShippingAddress());
         Order saved = orderService.save(order);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Order> updateOrder(@PathVariable Long id, @RequestBody OrderDto orderDto) {
+        if (!orderService.existsById(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        Order order = new Order(id, orderDto.getUserId(), orderDto.getStatus(), 
+                               orderDto.getTotalAmount(), orderDto.getShippingAddress());
+        Order updated = orderService.save(order);
+        return ResponseEntity.ok(updated);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteOrder(@PathVariable Long id) {
+        if (!orderService.existsById(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        orderService.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<Order>> getOrdersByUserId(@PathVariable Long userId) {
+        return ResponseEntity.ok(orderService.findByUserId(userId));
     }
 
     @GetMapping("/status/{status}")

@@ -28,6 +28,10 @@ public class UserService {
         return new ArrayList<>(users);
     }
 
+    public Optional<User> findById(Long id) {
+        return users.stream().filter(u -> u.getId().equals(id)).findFirst();
+    }
+
     public User save(User user) {
         if (user.getId() == null) {
             user.setId(idGenerator.getAndIncrement());
@@ -35,6 +39,14 @@ public class UserService {
         users.removeIf(u -> u.getId().equals(user.getId()));
         users.add(user);
         return user;
+    }
+
+    public boolean deleteById(Long id) {
+        return users.removeIf(u -> u.getId().equals(id));
+    }
+
+    public boolean existsById(Long id) {
+        return users.stream().anyMatch(u -> u.getId().equals(id));
     }
 
     public long count() {
